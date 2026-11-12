@@ -10,10 +10,3 @@
 
 The extension records one telemetry session per BlueJ launch and produces `Telemetry-Report/telemetry-session.json` and `Telemetry-Report/telemetry-report.pdf` in each project. Exports are available manually, when the last package of a project closes, or when BlueJ shuts down. Background JSON autosaving occurs approximately every minute.
 
-### Navigation
-
-- Installation and usage
-- Architecture and design patterns
-- Data model and limitations
-- Testing, results and demonstrations
-- Team contributions and references
