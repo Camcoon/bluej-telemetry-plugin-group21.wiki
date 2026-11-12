@@ -1,6 +1,6 @@
 ### COMP 3607 — Group 21 — BlueJ Telemetry Plugin v1.0.3
 
-**Team:** 
+**Team:**  
 **Member 1:** Cameron Ramesar - 816044668  
 **Member 2:** Kris Partapsingh - 816045792  
 **Member 3:** Jordan Riley - 816035989
