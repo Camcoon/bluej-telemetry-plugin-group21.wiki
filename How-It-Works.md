@@ -4,7 +4,7 @@ This page explains how our code is organised and how the pieces fit together.
 
 ## The big idea
 
-BlueJ lets extensions "listen" for things that happen, like a compile starting or a class being renamed. Each time something happens, our plugin turns it into an **event** (a small record with a time, a type and some details) and stores it. At the same time, it keeps running totals, like how many compiles failed. When it is time to make a report, it takes a copy of everything and writes it out as JSON and PDF.
+BlueJ lets extensions "listen" for things that happen, like a compile starting or a class being renamed. Each time something happens, our plugin turns it into an event (a small record with a time, a type and some details) and stores it. At the same time, it keeps running totals, like how many compiles failed. When it is time to make a report, it takes a copy of everything and writes it out as JSON and PDF.
 
 Here is the flow in simple form:
 
@@ -16,9 +16,9 @@ BlueJ  ->  our extension  ->  session (stores events and totals)  ->  report wri
 
 We split the code into three packages so each one has one job.
 
-**bluej** is the part that talks to BlueJ. It has two classes. `TelemetryExtension` is the entry point that BlueJ loads. It signs up to listen for compile, class, package and run events, and it also checks the open editors every 30 seconds. `TelemetryRuntime` handles the background work: it runs a worker thread, saves the JSON every minute, and does a final export when BlueJ closes.
+Bluej is the part that talks to BlueJ. It has two classes. `TelemetryExtension` is the entry point that BlueJ loads. It signs up to listen for compile, class, package and run events, and it also checks the open editors every 30 seconds. `TelemetryRuntime` handles the background work: it runs a worker thread, saves the JSON every minute, and does a final export when BlueJ closes.
 
-**core** is where the real logic lives, and it does not use any BlueJ code. This means we could test it without opening BlueJ. The main classes are:
+Core is where the real logic lives, and it does not use any BlueJ code. This means we could test it without opening BlueJ. The main classes are:
 
 - `TelemetryEvent` - one thing that happened (for example "compile failed at 12:03:10").
 - `EventFactory` - a helper that builds events, and also sorts compiler error messages into categories like `SYNTAX` or `MISSING_SYMBOL`.
@@ -27,11 +27,11 @@ We split the code into three packages so each one has one job.
 - `IdleTracker` - works out how much time was active and how much was idle.
 - `SessionSnapshot` - a frozen copy of all the results, used for making reports.
 
-**export** turns a snapshot into files. `JsonReportWriter` writes the JSON, `PdfReportWriter` draws the PDF, and `ExportService` decides where the files go, saves them safely, and makes a backup copy.
+Export turns a snapshot into files. `JsonReportWriter` writes the JSON, `PdfReportWriter` draws the PDF, and `ExportService` decides where the files go, saves them safely, and makes a backup copy.
 
 ## Working out idle time
 
-We count a gap of **150 seconds (2.5 minutes) or more** with no activity as idle time. We can only know someone was idle after they come back, so the idle time is worked out afterwards. For example, if a student does nothing for four minutes and then compiles, the whole four minutes is counted as idle. Active time is the total session time minus the idle time.
+We count a gap of 150 seconds (2.5 minutes) or more with no activity as idle time. We can only know someone was idle after they come back, so the idle time is worked out afterwards. For example, if a student does nothing for four minutes and then compiles, the whole four minutes is counted as idle. Active time is the total session time minus the idle time.
 
 ## Estimating how much was typed
 
