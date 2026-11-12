@@ -10,7 +10,7 @@ This is the documentation for our COMP 3607 (Object Oriented Programming II) gro
 
 ## What is this project?
 
-BlueJ is a beginner-friendly Java editor that many students use. We built an **extension** (a plugin) for BlueJ that quietly keeps track of what a student does while they work. When the student is finished, the plugin makes a report that shows things like:
+BlueJ is a beginner-friendly Java editor that many students use. We built an extension (a plugin) for BlueJ that quietly keeps track of what a student does while they work. When the student is finished, the plugin makes a report that shows things like:
 
 - how many times they compiled their code, and how many of those compiles worked
 - what kinds of errors they ran into
@@ -18,7 +18,7 @@ BlueJ is a beginner-friendly Java editor that many students use. We built an **e
 - roughly how much time they spent actively working compared to sitting idle
 - roughly how much code they typed
 
-The report is saved as a **JSON file** (good for computers to read) and a **two page PDF** (good for people to read).
+The report is saved as a JSON file (good for computers to read) and a two page PDF (good for people to read).
 
 ## Pages in this wiki
 
