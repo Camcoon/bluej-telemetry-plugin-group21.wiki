@@ -24,38 +24,3 @@ Here is what each test checks:
 ## Code coverage
 
 We use a tool called JaCoCo, which measures how many lines of code our tests run. Our build is set up to fail if less than 75% of lines are covered. This 75% only counts the `core` and `export` packages. The `bluej` package is left out because we cannot run it without BlueJ. This means **75% is not the coverage for the whole plugin**; the full report (which includes everything) is at `target/site/jacoco/index.html` after you build.
-
-Results from our run of `mvn clean verify`:
-
-- Date we ran it: 
-- Tests passed: 
-- Coverage (core and export): 
-- Coverage (everything, from the HTML report): 
-
-## Manual tests in BlueJ
-
-The video shows three scenarios. Each one is a different kind of student interaction with BlueJ. In each case we exported the report afterwards and checked the numbers.
-
-### Scenario 1: everything works
-
-We create a class with a simple method, compile it (it works the first time), then call the method and it finishes normally.
-
-What we expect in the report: 1 compile attempt, 1 success, 0 failures, no errors, a 100% success rate, and 1 normal run.
-
-### Scenario 2: partly correct
-
-We leave out a semicolon, so the first compile fails. We fix it and the second compile works. Then we run a method that crashes with an exception, such as dividing by zero.
-
-What we expect in the report: 2 compile attempts, 1 success, 1 failure, 1 recorded error in the `SYNTAX` category, a 50% success rate, and 1 run that ended with an exception.
-
-### Scenario 3: completely wrong
-
-We write code that cannot compile, for example using a variable that was never declared and putting a String into an int. We compile three times and all three fail. BlueJ will not let us run a class that did not compile.
-
-What we expect in the report: 3 compile attempts, 0 successes, 3 failures, 3 recorded errors (like `MISSING_SYMBOL` and `TYPE_MISMATCH`), a 0% success rate, and no runs.
-
-### What we actually saw
-
-- Scenario 1: 
-- Scenario 2: 
-- Scenario 3: 
