@@ -1,45 +1,30 @@
 # BlueJ Telemetry Plugin - Group 21
 
-**UWI COMP 3607 Object Oriented Programming II - 2026/2027 Semester 1**
+This is the documentation for our COMP 3607 (Object Oriented Programming II) group project, 2026/2027 Semester 1.
 
-The BlueJ Telemetry Plugin is a Java 17 / Maven extension for the BlueJ IDE. It observes how a student works in BlueJ (compiling, running code, editing classes) and produces a report of that session as **JSON** and a **two-page PDF**.
+## Team members
 
-Most figures are *observed events* (a compile started, a method finished). Editing figures (words typed, idle time, typing speed) are **estimates**, because BlueJ's extension API does not expose keystrokes. Every report labels which numbers are estimates.
+- Member name 1 
+- Member name 2
+- Member name 3
 
-## Team
+## What is this project?
 
-<!-- Replace with the existing member list from this wiki. -->
-| Member           | ID        |
-|------------------|-----------|
-| Kris Partapsingh | 816045792 |
-| Cameron Ramesar        |      816044668     |
-| Member 3     Jordan Riley    |   816035989        |
+BlueJ is a beginner-friendly Java editor that many students use. We built an **extension** (a plugin) for BlueJ that quietly keeps track of what a student does while they work. When the student is finished, the plugin makes a report that shows things like:
 
-## Scope
+- how many times they compiled their code, and how many of those compiles worked
+- what kinds of errors they ran into
+- whether their programs ran normally or crashed with an exception
+- roughly how much time they spent actively working compared to sitting idle
+- roughly how much code they typed
 
-The extension records, for one BlueJ launch:
+The report is saved as a **JSON file** (good for computers to read) and a **two page PDF** (good for people to read).
 
-- project open/close (inferred from package events) and class changes (modified, renamed, removed; creation is *inferred*)
-- user-triggered compilations: start, success or failure, and the first error and first warning of each attempt
-- completed method/constructor invocations: normal, exception, terminated or unknown
-- editor activity by polling: text length every 30 seconds, word count every 5 minutes
-- idle versus active time, estimated from gaps in activity
+## Pages in this wiki
 
-It exports automatically (autosave, last package close, BlueJ shutdown) and on demand from the **Tools** menu. See [[Limitations]] for what it does *not* do.
+- [[How It Works]] - the structure of our code and the design patterns we used
+- [[Installation and Usage]] - how to build the plugin, install it, and get a report
+- [[Testing]] - how we tested the project and what the three demo scenarios are
+- [[Limitations]] - what the plugin cannot do
 
-## Documentation Index
-
-| Page | Contents |
-|---|---|
-| [[Requirements]] | Functional and non-functional requirements |
-| [[Architecture]] | Layers, packages, threading model, key design decisions |
-| [[Design Patterns]] | Observer, Builder, Strategy, Factory and others, with rationale |
-| [[Class Diagrams]] | UML class diagrams |
-| [[Sequence Diagrams]] | Compile, editor sampling, export and shutdown flows |
-| [[Data Model]] | Event types, error categories, JSON report structure |
-| [[Installation and Usage]] | Build, install, and use the extension |
-| [[Testing]] | Test suite, coverage gate, demonstration scenarios |
-| [[Limitations]] | Known limits and assumptions |
-| [[References]] | Sources and third-party tools |
-
-**Repository:** https://github.com/Camcoon/bluej-telemetry-plugin-group21
+Our code is in the main repository: https://github.com/Camcoon/bluej-telemetry-plugin-group21

@@ -1,76 +1,63 @@
 # Installation and Usage
 
-## Prerequisites
+## What you need
 
 - JDK 17
 - Apache Maven
-- BlueJ 6.0.1, with its `bluej.jar` available locally
+- BlueJ 6.0.1
 
-## Build (Windows PowerShell)
+## Building the plugin
 
-1. Install the BlueJ jar into your local Maven repository. It is not on Maven Central. Adjust the path to your BlueJ installation:
+BlueJ's jar file is not on the public Maven website, so we have to add it to Maven ourselves first. Open PowerShell and run this, changing the path if BlueJ is installed somewhere else on your computer:
 
-   ```powershell
-   mvn install:install-file -Dfile="C:\Program Files\BlueJ\lib\bluej.jar" "-DgroupId=org.bluej" "-DartifactId=bluej" "-Dversion=6.0.1" "-Dpackaging=jar"
-   ```
+```
+mvn install:install-file -Dfile="C:\Program Files\BlueJ\lib\bluej.jar" "-DgroupId=org.bluej" "-DartifactId=bluej" "-Dversion=6.0.1" "-Dpackaging=jar"
+```
 
-2. Build and test:
+Then, in the project folder, run:
 
-   ```powershell
-   mvn clean verify
-   ```
+```
+mvn clean verify
+```
 
-   A successful build produces `target/bluej-telemetry-plugin.jar`. `verify` also runs the unit tests and the JaCoCo coverage check.
+This compiles the code, runs our tests, and checks code coverage. If it works, it makes the plugin file `target/bluej-telemetry-plugin.jar`.
 
-## Install into BlueJ
+## Installing it in BlueJ
 
-Copy `bluej-telemetry-plugin.jar` into one of these `extensions2` folders, then restart BlueJ:
+Copy `bluej-telemetry-plugin.jar` into an `extensions2` folder and restart BlueJ. You can choose where:
 
-| Location | Scope |
-|---|---|
-| `MyBlueJProject\extensions2\` | That project only |
-| `%USERPROFILE%\bluej\extensions2\` | The current user |
-| `lib\extensions2` inside the BlueJ installation | All users of that installation |
+- inside a project: `MyBlueJProject\extensions2\` (only works for that project)
+- for your Windows user: `%USERPROFILE%\bluej\extensions2\` (works for all your projects)
 
-BlueJ's own documentation: https://www.bluej.org/extensions/writingextensions2.html
+## Using it
 
-## Use
+The plugin starts working on its own as soon as BlueJ loads it. Just work as normal: write code, compile it, and run it.
 
-1. Open a project in BlueJ and work as normal. Collection starts automatically when BlueJ loads the extension.
-2. To export on demand, choose **Tools > Export Telemetry Report (JSON + PDF)**.
-3. Enter a **Student ID** when prompted, or leave it blank. The ID is remembered for the rest of the BlueJ session. Before one is entered it appears as `null` in the JSON and `NULL` in the PDF.
-4. A confirmation dialog shows the folder that was written.
+To get a report whenever you want, go to the **Tools** menu in BlueJ and click **Export Telemetry Report (JSON + PDF)**. A box will ask for a Student ID. You can type one or leave it blank. If you type one, it is remembered until BlueJ is closed. A message then tells you where the files were saved.
 
-Exports also happen automatically:
+The plugin also saves by itself:
 
-| Trigger | Output |
-|---|---|
-| About every 60 seconds | JSON only (autosave) |
-| Last package of a project closes | JSON + PDF + backup |
-| BlueJ shuts down / extension terminates | JSON + PDF + backup |
+- about every minute, it updates the JSON file
+- when you close the last part of a project, it makes the JSON and PDF
+- when BlueJ closes, it makes the JSON and PDF again
 
-## Output files
+## Where the files go
+
+The reports are saved in a folder called `Telemetry-Report` inside your BlueJ project:
 
 ```
 MyBlueJProject/
-├── package.bluej
-├── MyClass.java
-└── Telemetry-Report/
-    ├── telemetry-session.json
-    └── telemetry-report.pdf
+    package.bluej
+    MyClass.java
+    Telemetry-Report/
+        telemetry-session.json
+        telemetry-report.pdf
 ```
 
-Every full export also writes a timestamped backup **outside** the project:
+Every full export also saves a backup copy in your user folder under `.bluej-telemetry/backups/`. This is outside the project, so the backup survives even if the project folder gets deleted.
 
-```
-<user-home>/.bluej-telemetry/backups/<sessionId>/<projectName>/<timestamp>/
-```
+## What is in the reports
 
-## Troubleshooting
+The **JSON file** has the session details (times, student ID), a summary of compiles, the estimated editing figures, the run outcomes, and a full list of every event.
 
-| Symptom | Likely cause |
-|---|---|
-| Menu item missing | The jar is not in an `extensions2` folder, or BlueJ was not restarted |
-| `bluej.jar` not found during build | The `install:install-file` step was skipped or the path was wrong |
-| Build fails at `verify` | A test failed or line coverage on the tested packages is under 75%; see `target/site/jacoco/index.html` |
-| Warnings on the BlueJ console starting with `[telemetry]` | A non-fatal problem (for example an export failure); the extension logs and continues |
+The **PDF** has two pages. Page 1 shows the overview: active versus idle time, compile results, a chart of error types, a chart of edits over time, and run outcomes. Page 2 shows a timeline of project and class events and a table of the first compile errors. If there are more events than fit on the page, the PDF says so, and the JSON has all of them.

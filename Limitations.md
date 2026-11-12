@@ -1,35 +1,27 @@
-# Limitations and Assumptions
+# Limitations
 
-## What is measured and what is estimated
+Our plugin is built on what BlueJ lets extensions see. Some things BlueJ does not tell us, so the report is partly measured and partly estimated. The reports label the estimated numbers.
 
-| Measured (observed events) | Estimated (inferred) |
-|---|---|
-| Compile start, success and failure | Active and idle time |
-| First error and first warning per compile attempt | Edit frequency per five-minute window |
-| Invocation outcomes (normal, exception, terminated, unknown) | Estimated new words and words per active minute |
-| Class renamed and removed | Project open and close (from package events) |
-| Compiled method counts (when a class is compiled) | Class creation (inferred after baseline) |
+## What is measured
 
-## Known limitations
+Compiles starting, succeeding and failing, the first error and first warning of each compile, how each method run ended (normal, exception, terminated or unknown), and classes being renamed or removed. These come directly from BlueJ events.
 
-- **Project creation and deletion are not reliably detected.** BlueJ's API has no such events. Projects are inferred from package open and close callbacks.
-- **Same-length edits are invisible.** Editor activity is detected by comparing text length between 30-second polls. Replacing text with text of the same length, or an edit and undo between two polls, is not seen.
-- **Word counts are net, not exact.** Words are sampled every 5 minutes, and only positive growth during non-idle time is counted. Deleted words are not subtracted, so retyping deleted text counts again. Pasted text counts as new words.
-- **No keystroke-level data,** raw console output or stack traces. The related fields are always `null`.
-- **Error codes are derived.** BlueJ gives no numeric codes. Categories come from keyword matching on compiler messages, and anything unmatched is `OTHER`.
-- **Only the first error and first warning of each compile attempt are recorded,** not every diagnostic.
-- **Method counts come from compiled classes only,** not from parsing source, so they lag behind unsaved or uncompiled edits.
-- **Idle time is retroactive.** A quiet interval is only classified as idle after 150 seconds have passed.
-- **Only visible editors are sampled.** Classes whose editor is closed or hidden are not polled.
-- **One session per BlueJ launch.** If several projects are open, they share one session. Each project's report folder contains the whole session, and project paths on events distinguish them.
-- **Events may be attributed to the most recent project** when BlueJ gives no way to tell which project they belong to.
-- **PDF is fixed-size.** Page 1 charts show the first four entries of each category; page 2 shows the first 15 timeline events and 8 errors. The JSON has the complete data.
-- **PDF text is ASCII only.** Non-ASCII characters are shown as `-`.
-- **Time zone:** all timestamps are UTC.
+## What is estimated
 
-## Assumptions
+**Idle and active time.** We guess that a student was idle if nothing happened for 150 seconds. Someone could be reading or thinking, and we would count that as idle.
 
-- The user works in BlueJ 6.0.1 with Extensions API major version 3 or higher.
-- The system clock is monotonic enough for gaps to be meaningful. Out-of-order timestamps are ignored by the idle tracker.
-- The project folder is writable. If it is not, the export fails, an error is logged, and a dialog is shown for manual exports.
-- The 150 s idle threshold, 30 s poll interval, 5-minute word sampling interval and 60 s autosave interval are fixed design parameters, not user settings.
+**Typing.** We cannot see key presses. We check editor text length every 30 seconds and count words every 5 minutes, so the numbers are rough. If a student changes some text to something of the same length, or makes a change and undoes it between two checks, we will not notice. We also only count words going up, so deleting text does not reduce the total, and retyping deleted text counts again. Pasted text counts as new words.
+
+**Projects and new classes.** BlueJ does not tell us when a project is created or deleted. We work out that a project opened or closed from package events. A class is "inferred" as new if we did not see it when the project opened.
+
+## Other limits
+
+- Error codes are not real codes. BlueJ does not give us any, so we sort errors into categories by looking for key phrases in the message. If none match, it is put in `OTHER`.
+- We only save the first error and first warning of each compile, not all of them.
+- We do not save console output, stack traces, or the student's actual code.
+- Method counts only come from classes that have been compiled.
+- We only check editors that are open and visible.
+- There is one session for each time BlueJ is opened. If several projects are open at once, they share the session, so each project's report folder contains the whole session.
+- The PDF has a fixed layout. Its charts show only the first four entries, its timeline shows the first 15 events, and its error table shows the first 8 errors. The JSON file always has everything. Characters that are not plain English letters and symbols show up as dashes in the PDF.
+- All times are in UTC.
+- The settings (150 second idle time, 30 second editor checks, 5 minute word counts, 1 minute autosave) are fixed in the code and cannot be changed by the user.
