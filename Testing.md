@@ -23,4 +23,4 @@ Here is what each test checks:
 
 ## Code coverage
 
-We use a tool called JaCoCo, which measures how many lines of code our tests run. Our build is set up to fail if less than 75% of lines are covered. This 75% only counts the `core` and `export` packages. The `bluej` package is left out because we cannot run it without BlueJ. This means **75% is not the coverage for the whole plugin**; the full report (which includes everything) is at `target/site/jacoco/index.html` after you build.
+We use a tool called JaCoCo, which measures how many lines of code our tests run. Our build is set up to fail if less than 75% of lines are covered. This 75% only counts the `core` and `export` packages. The `bluej` package is left out because we cannot run it without BlueJ. This means 75% is not the coverage for the whole plugin; the full report (which includes everything) is at `target/site/jacoco/index.html` after you build.
