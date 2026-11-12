@@ -33,7 +33,7 @@ Copy `bluej-telemetry-plugin.jar` into an `extensions2` folder and restart BlueJ
 
 The plugin starts working on its own as soon as BlueJ loads it. Just work as normal: write code, compile it, and run it.
 
-To get a report whenever you want, go to the **Tools** menu in BlueJ and click **Export Telemetry Report (JSON + PDF)**. A box will ask for a Student ID. You can type one or leave it blank. If you type one, it is remembered until BlueJ is closed. A message then tells you where the files were saved.
+To get a report whenever you want, go to the Tools menu in BlueJ and click **Export Telemetry Report (JSON + PDF)**. A box will ask for a Student ID. You can type one or leave it blank. If you type one, it is remembered until BlueJ is closed. A message then tells you where the files were saved.
 
 The plugin also saves by itself:
 
@@ -58,6 +58,6 @@ Every full export also saves a backup copy in your user folder under `.bluej-tel
 
 ## What is in the reports
 
-The **JSON file** has the session details (times, student ID), a summary of compiles, the estimated editing figures, the run outcomes, and a full list of every event.
+The JSON file has the session details (times, student ID), a summary of compiles, the estimated editing figures, the run outcomes, and a full list of every event.
 
-The **PDF** has two pages. Page 1 shows the overview: active versus idle time, compile results, a chart of error types, a chart of edits over time, and run outcomes. Page 2 shows a timeline of project and class events and a table of the first compile errors. If there are more events than fit on the page, the PDF says so, and the JSON has all of them.
+The PDF has two pages. Page 1 shows the overview: active versus idle time, compile results, a chart of error types, a chart of edits over time, and run outcomes. Page 2 shows a timeline of project and class events and a table of the first compile errors. If there are more events than fit on the page, the PDF says so, and the JSON has all of them.
