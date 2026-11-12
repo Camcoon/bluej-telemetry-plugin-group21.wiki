@@ -4,9 +4,9 @@ This is the documentation for our COMP 3607 (Object Oriented Programming II) gro
 
 ## Team members
 
-- Member name 1 
-- Member name 2
-- Member name 3
+- Cameron Ramesar 
+- Kris Partapsingh
+- Jordan Riley
 
 ## What is this project?
 
