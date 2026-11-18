@@ -1,5 +1,3 @@
-# Design
- 
 This page explains how our code is organised, which design patterns we used and where, and how we followed (and did not fully follow) the SOLID principles.
  
 Source code links on this page go to our GitHub repository. File links use this folder:
