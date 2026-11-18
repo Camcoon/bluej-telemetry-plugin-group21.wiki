@@ -14,9 +14,9 @@ Our project is a **BlueJ extension** (a plugin) that answers those questions. Wh
  
 | Member | Role | Contributions |
 |---|---|---|
-| Member 1 (name, student ID) | | |
-| Member 2 (name, student ID) | | |
-| Member 3 (name, student ID) | | |
+| Kris Partapsingh |Documentation, Coder| BlueJ main coder, wiki |
+| Cameron Ramesar |Coder |Export Code|
+| Jordan Riley |Coder |Core functions|
  
 ## Scope
  
