@@ -10,8 +10,6 @@ mvn javadoc:javadoc
  
 Then open `target/site/apidocs/index.html` in a browser.
  
-JavaDoc link for the generated pages: TODO (add the link here once the JavaDoc has been generated and published).
- 
 ## Package `core`
  
 This package has the logic. It does not use any BlueJ classes.
